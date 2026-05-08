@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 团队知识库 · 矩阵生态增长组</title>
+  <style>
+    :root {
+      --yellow: #FFD000;
+      --yellow-light: #FFF8D6;
+      --black: #1a1a1a;
+      --gray: #666;
+      --gray-light: #f5f5f5;
+      --border: #e8e8e8;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #fff;
+      color: var(--black);
+      line-height: 1.7;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--black);
+      color: #fff;
+      padding: 80px 24px 72px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,.65);
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--yellow);
+    }
+    .hero-stat span {
+      font-size: 13px;
+      color: rgba(255,255,255,.5);
+    }
+
+    /* ── SECTION ── */
+    section {
+      padding: 72px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--gray);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* ── PROBLEM ── */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .problem-card {
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .problem-card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .problem-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .problem-card p {
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .step {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .step:last-child { border-right: none; }
+    .step-num {
+      width: 32px; height: 32px;
+      background: var(--yellow);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .step h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: var(--gray); }
+
+    /* ── MODULES ── */
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .module-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: box-shadow .2s;
+    }
+    .module-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .module-icon {
+      width: 40px; height: 40px;
+      background: var(--yellow-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .module-card h3 { font-size: 15px; font-weight: 700; }
+    .module-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+    .module-tag {
+      display: inline-block;
+      background: var(--gray-light);
+      font-size: 11px;
+      color: var(--gray);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    /* ── AI SHOWCASE ── */
+    .showcase-bg {
+      background: var(--gray-light);
+    }
+    .showcase-bg section { max-width: 960px; }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .showcase-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .showcase-card .person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--yellow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .person-info strong { display: block; font-size: 14px; }
+    .person-info span { font-size: 12px; color: var(--gray); }
+    .showcase-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .showcase-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .showcase-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--black);
+      font-weight: 600;
+      margin-top: 10px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--yellow);
+      padding-bottom: 1px;
+    }
+
+    /* ── UPDATE ── */
+    .update-ways {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .update-card {
+      border-left: 3px solid var(--yellow);
+      padding: 16px 20px;
+      background: var(--yellow-light);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .update-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .update-card p { font-size: 13px; color: var(--gray); }
+    .update-card code {
+      display: block;
+      background: rgba(0,0,0,.06);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-top: 8px;
+      font-family: "SF Mono", Menlo, monospace;
+      color: var(--black);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,.4);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+    }
+    footer strong { color: var(--yellow); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .steps { grid-template-columns: 1fr; }
+      .step { border-right: none; border-bottom: 1px solid var(--border); }
+      .step:last-child { border-bottom: none; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🤖 INTERNAL AI KNOWLEDGE BASE</div>
+  <h1>让 AI 进来就能<span>读懂你的工作</span></h1>
+  <p>一套结构化的团队知识库，把人脉、项目、周会记录、工作背景全部沉淀下来，让每一个 AI 助手开箱即用。</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <strong>8</strong>
+      <span>知识模块</span>
+    </div>
+    <div class="hero-stat">
+      <strong>14</strong>
+      <span>期周会记录</span>
+    </div>
+    <div class="hero-stat">
+      <strong>52</strong>
+      <span>个 AI 实战案例</span>
+    </div>
+    <div class="hero-stat">
+      <strong>9</strong>
+      <span>位成员 AI 档案</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="section-label">Why</div>
+  <h2>每次用 AI，都要重新交代背景？</h2>
+  <p class="subtitle">这是大多数人用 AI 的痛点——AI 没有记忆，每次对话都是从零开始。</p>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="icon">🔁</div>
+      <h3>重复交代背景</h3>
+      <p>「我是做内容营销的，我们团队负责……」每次都要说一遍，浪费时间。</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">🧩</div>
+      <h3>上下文断裂</h3>
+      <p>换个对话窗口，AI 就忘了你上次说的项目进展、人物关系、决策背景。</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">📂</div>
+      <h3>信息散落各处</h3>
+      <p>项目文档在学城，群聊记录在大象，本地文件在桌面，AI 无法整合。</p>
+    </div>
+    <div class="problem-card">
+      <div class="icon">👥</div>
+      <h3>团队经验难传承</h3>
+      <p>每个人的 AI 使用心得、工具探索，没有地方沉淀，下次还是从头摸索。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-label">How</div>
+  <h2>知识库是怎么工作的</h2>
+  <p class="subtitle">一次建设，持续更新，AI 每次进来先读库，再干活。</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>沉淀背景信息</h3>
+      <p>把个人信息、项目背景、人脉关系、工作文件路径写入结构化 Markdown 文件。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>AI 读库上岗</h3>
+      <p>每次对话开始，AI 先读取 CONTEXT.md，自动加载所有背景，无需重复交代。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>随时更新同步</h3>
+      <p>告诉 AI「帮我更新知识库」，自动写入本地文件并同步到学城个人空间。</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h3>团队共享复用</h3>
+      <p>周会 AI 应用案例自动整理归档，团队成员的探索经验沉淀为公共资产。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- MODULES -->
+<section>
+  <div class="section-label">Structure</div>
+  <h2>知识库包含哪些模块</h2>
+  <p class="subtitle">8 个模块覆盖工作中 AI 需要知道的一切。</p>
+  <div class="modules">
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">👤</div>
+        <h3>01 · 我是谁</h3>
+      </div>
+      <p>个人信息、工作职能、文案风格偏好、沟通习惯。AI 写文案、做汇报时自动匹配你的风格。</p>
+      <span class="module-tag">写文案 / 汇报时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">🚀</div>
+        <h3>02 · 核心项目</h3>
+      </div>
+      <p>全案营销、城市营销、黑钻写手、矩阵账号等项目的背景、进展、关键人物、注意事项。</p>
+      <span class="module-tag">处理项目任务时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">🗺️</div>
+        <h3>03 · 人脉地图</h3>
+      </div>
+      <p>内部同事 + 外部供应商的角色、关系、沟通要点，涉及具体人名时 AI 自动调取。</p>
+      <span class="module-tag">涉及具体人名时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">💬</div>
+        <h3>04 · 群聊背景</h3>
+      </div>
+      <p>14 个工作群的核心内容、关键人物、最新进展摘要，处理群聊任务时一键调取。</p>
+      <span class="module-tag">处理群聊任务时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">📁</div>
+        <h3>05 · 工作文件索引</h3>
+      </div>
+      <p>电脑里重要文件的绝对路径，AI 需要操作本地文件时直接定位，不用手动找。</p>
+      <span class="module-tag">操作本地文件时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">📅</div>
+        <h3>06 · 周报记录</h3>
+      </div>
+      <p>每周工作总结按日期归档，写周报时 AI 自动参考历史，保持风格和数据口径一致。</p>
+      <span class="module-tag">写周报 / 回顾历史时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">🔗</div>
+        <h3>07 · 学城文档索引</h3>
+      </div>
+      <p>学城个人空间所有重要文档的链接汇总，本地知识库与学城双向同步，随时可查。</p>
+      <span class="module-tag">查阅学城文档时读取</span>
+    </div>
+    <div class="module-card">
+      <div class="module-header">
+        <div class="module-icon">🤝</div>
+        <h3>08 · 团队周会摘要</h3>
+      </div>
+      <p>矩阵生态增长组 14 期周会的 AI 能力应用情况汇总，团队 9 位成员的工具探索全记录。</p>
+      <span class="module-tag">了解团队 AI 进展时读取</span>
+    </div>
+  </div>
+</section>
+
+<!-- AI SHOWCASE -->
+<div class="showcase-bg">
+  <section>
+    <div class="section-label">Team AI Cases</div>
+    <h2>团队成员的 AI 实战案例</h2>
+    <p class="subtitle">从 1 月到 4 月，团队每周分享 AI 应用进展，这里是部分亮点。</p>
+    <div class="showcase-grid">
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">陈</div>
+          <div class="person-info">
+            <strong>陈琦</strong>
+            <span>内容营销中心</span>
+          </div>
+        </div>
+        <h4>AI 灵感 Map</h4>
+        <p>汇聚团队 3.23–4.8 间 52 个 AI 实战案例，覆盖流程自动化、内容生产、数据分析等 8 大场景，每张卡片配有工具标签和效果描述。</p>
+        <a class="showcase-link" href="https://hello-chen00.github.io/ai-inspiration-map/" target="_blank">查看地图 →</a>
+      </div>
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">贾</div>
+          <div class="person-info">
+            <strong>贾月秋</strong>
+            <span>矩阵运营</span>
+          </div>
+        </div>
+        <h4>矩阵管理系统</h4>
+        <p>用飞书多维表格重构矩阵工作流，整合账号评分、AI 自动审稿、复盘分析、供应商管理，让矩阵自己跑起来。</p>
+        <a class="showcase-link" href="https://matrix-report.surge.sh/" target="_blank">查看系统 →</a>
+      </div>
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">于</div>
+          <div class="person-info">
+            <strong>于瑛琪</strong>
+            <span>达人运营</span>
+          </div>
+        </div>
+        <h4>热榜 AI 达人资源库</h4>
+        <p>支持搜索小红书及抖音平台头部 AI 达人资料，包括账号数据、商单合作情况/价格、案例展示，方便业务/品牌直接筛选。</p>
+        <a class="showcase-link" href="https://hotkol.mynocode.host/" target="_blank">查看资源库 →</a>
+      </div>
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">张</div>
+          <div class="person-info">
+            <strong>张雨泓</strong>
+            <span>品牌营销</span>
+          </div>
+        </div>
+        <h4>1024 Agent 项目群助理</h4>
+        <p>部署 AI 个人小助理到闪购项目群，实现达人选号、BF 需求下发、重要事项提醒全自动化，人力效率提升约 0.2pd，业务已写进招商策略方案。</p>
+      </div>
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">于</div>
+          <div class="person-info">
+            <strong>于瑛琪</strong>
+            <span>达人运营</span>
+          </div>
+        </div>
+        <h4>MCN 盈亏分析 Skill</h4>
+        <p>创建热榜 MCN 达人业务利润计算 Skill，内置四方业务结构、结算公式、盈亏平衡公式、达人返点三区间判断，一键算清利润空间。</p>
+      </div>
+      <div class="showcase-card">
+        <div class="person">
+          <div class="avatar">罗</div>
+          <div class="person-info">
+            <strong>罗伊</strong>
+            <span>内容生产</span>
+          </div>
+        </div>
+        <h4>AIGC 内容全流程自动化</h4>
+        <p>基于声浪平台，从参考笔记出发，完成模版制作→调优→批量生产→自动发布→数据回收的全 AI 闭环，策划到发布一气呵成。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- UPDATE -->
+<section>
+  <div class="section-label">How to Update</div>
+  <h2>怎么更新知识库</h2>
+  <p class="subtitle">三种方式，随时保持知识库最新状态。</p>
+  <div class="update-ways">
+    <div class="update-card">
+      <h3>💬 直接告诉 AI</h3>
+      <p>最简单的方式，说一句话，AI 自动判断写入哪个模块并同步学城。</p>
+      <code>帮我更新知识库：我今天新对接了一个供应商 XXX，负责 XX 业务</code>
+    </div>
+    <div class="update-card">
+      <h3>📋 触发知识库 Skill</h3>
+      <p>说「更新知识库」触发专属 Skill，AI 会引导你说要更新的内容。</p>
+      <code>更新知识库 / 帮我记录 / 同步知识库</code>
+    </div>
+    <div class="update-card">
+      <h3>⏰ 周会自动同步</h3>
+      <p>设置每周定时任务，AI 自动读取最新周会文档，提炼 AI 应用内容追加归档。</p>
+      <code>每周五自动读取最新周会 → 更新 08_团队周会摘要</code>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with <strong>CatDesk</strong> · 矩阵生态增长组 AI 团队知识库 · 2026</p>
+  <p style="margin-top:6px;">知识库本地路径：<code style="color:rgba(255,255,255,.5);font-size:12px;">C:\Users\liyueshan\Desktop\AI知识库</code></p>
+</footer>
+
+</body>
+</html>
